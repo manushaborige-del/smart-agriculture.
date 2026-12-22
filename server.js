@@ -10,8 +10,13 @@ const PORT = process.env.PORT || 3001;
 app.use(express.json());
 app.use(express.static(__dirname));
 app.use(cors({
-    origin: "https://subtle-bublanina-e2c1a9.netlify.app"
+    origin: [
+        "https://subtle-bublanina-e2c1a9.netlify.app",
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ]
 }));
+
 
 app.get("/health", (req, res) => {
     res.send("Smart Agriculture Chatbot Server is Running!");
